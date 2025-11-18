@@ -4,10 +4,8 @@ export async function POST(req) {
         const { imageUrl, caption } = await req.json();
 
         const USER_TOKEN = process.env.FB_ACCESS_TOKEN;
-        // const PAGE_TOKEN = process.env.FB_USER_TOKEN;
-        // const PAGE_ID = process.env.FB_PAGE_ID;
-        const PAGE_TOKEN = "EAAJ6rvsobYUBP2ZAZC1oOd923uZAxE6r9jr6wdut8bybRJc3ibte09EuZB9050DLZCERZAyP2j3722Pk6w8vZA0Ye40oczZCKJlUHlF3CZC4vWx3nEWuNTczYs8aADfUkraVHJHuZC1qecQygFUAzdDPDg6Fs3DHQGw93gx9bUbZBAqVVhUoZAF5U6vtWHY9qfKstUdK56uG"
-        const PAGE_ID = "321632362115000"
+        const PAGE_TOKEN = process.env.FB_USER_TOKEN;
+        const PAGE_ID = process.env.FB_PAGE_ID;
 
         if (!USER_TOKEN || !PAGE_TOKEN || !PAGE_ID)
             return Response.json({ error: "Missing tokens env" }, { status: 500 });
@@ -86,7 +84,6 @@ export async function POST(req) {
         //     },
         //     body: new URLSearchParams({
         //       message: caption || "",
-        //       access_token: "EAAJ6rvsobYUBP2ZAZC1oOd923uZAxE6r9jr6wdut8bybRJc3ibte09EuZB9050DLZCERZAyP2j3722Pk6w8vZA0Ye40oczZCKJlUHlF3CZC4vWx3nEWuNTczYs8aADfUkraVHJHuZC1qecQygFUAzdDPDg6Fs3DHQGw93gx9bUbZBAqVVhUoZAF5U6vtWHY9qfKstUdK56uG",
         //       // "attached_media[0]": JSON.stringify({ media_fbid: multiIds[0] }),
         //     }),
         //   }
